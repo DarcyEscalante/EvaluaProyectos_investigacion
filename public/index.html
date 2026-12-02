@@ -1,0 +1,97 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EvaluaProyectos</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+:root{--bg:#f4f8fd;--card:#fff;--tx:#0f2a4a;--mut:#5d7088;--br:#dbe6f3;--pri:#1f6fb2;--pri2:#eaf3ff;--ok:#15803d;--okb:#e8f6ee;--warn:#b45309;--warnb:#fff4e0;--bad:#b91c1c;--badb:#fdecec}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+nav{height:56px;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--br)}
+.logo{font-weight:700;font-size:19px;color:var(--pri)}.logo i{font-style:normal;background:var(--pri);color:#fff;border-radius:9px;padding:2px 7px;margin-right:8px}nav small{flex:1}
+.wrap{flex:1;min-height:0;display:grid;grid-template-columns:250px 1fr 320px}
+aside,#panel{background:var(--card);padding:14px;overflow:auto;display:flex;flex-direction:column;gap:8px;border-right:1px solid var(--br)}#panel{border:0;border-left:1px solid var(--br);gap:6px}
+h3{margin:6px 0;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+button{font:inherit;cursor:pointer;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px}button:hover{border-color:var(--pri);color:var(--pri)}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}.pri:hover{background:#185a93;color:#fff}.mut,small{color:var(--mut);font-size:13px}
+.it{display:flex;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px}.it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it:hover,.it.on{background:var(--pri2)}.it b{color:var(--mut)}.it b:hover{color:var(--bad)}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ban{margin:14px 20px 0;background:var(--pri2);border:1px solid #cfe2fa;border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ban span{flex:1;min-width:200px}
+#docs{padding:12px 20px 0;display:flex;flex-direction:column;gap:8px}
+.dz{border:2px dashed #b7cfee;border-radius:14px;background:var(--card);padding:18px;text-align:center;cursor:pointer;color:var(--mut)}.dz:hover,.drag .dz{border-color:var(--pri);background:var(--pri2)}.dz b{color:var(--pri)}
+.file{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--br);border-left:4px solid var(--ok);border-radius:12px;padding:9px 14px}.fi{background:var(--pri2);color:var(--pri);font-weight:700;font-size:12px;border-radius:8px;padding:8px 9px}.fx{flex:1;min-width:0;display:flex;flex-direction:column}.fx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file button{padding:2px 9px}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;white-space:nowrap;background:var(--pri2);color:var(--pri)}.pill.ok{background:var(--okb);color:var(--ok)}.pill.short,.pill.long{background:var(--warnb);color:var(--warn)}.pill.missing{background:var(--badb);color:var(--bad)}
+#msgs{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.m{flex-shrink:0;max-width:860px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--br);overflow-x:auto}.m.user{align-self:flex-end;background:var(--pri);border-color:var(--pri);color:#fff;max-width:75%}
+.m table{border-collapse:collapse;font-size:13px;margin:8px 0}.m th,.m td{border:1px solid var(--br);padding:5px 8px;text-align:left;vertical-align:top}.m th{background:var(--pri2)}.m p{margin:.4em 0}.m h1,.m h2,.m h3{font-size:16px;margin:.8em 0 .3em;text-transform:none;color:var(--tx);letter-spacing:0}
+.wel{margin:auto;text-align:center;color:var(--mut)}.wel h1{color:var(--tx);margin:0 0 4px}
+.qa{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 8px}.qa button{font-size:13px;padding:4px 12px;border-radius:99px;background:var(--pri2);border-color:#cfe2fa}
+.box{display:flex;gap:8px;align-items:flex-end;padding:6px 20px 8px}.box textarea{flex:1;resize:none;max-height:150px;font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--br);background:var(--card);color:var(--tx)}.box textarea:focus{outline:2px solid #b7cfee}
+#st{padding:0 20px 8px;min-height:22px}.okt{color:var(--ok)}
+.score{background:var(--pri2);border-radius:12px;padding:12px 14px}.score b{font-size:26px;color:var(--pri)}.bar{height:6px;background:var(--br);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--pri)}
+.row{padding:8px 0;border-bottom:1px solid var(--br)}.row div{display:flex;justify-content:space-between;gap:8px;align-items:center}.row .bar{height:4px}.row.ok .bar i{background:var(--ok)}.row.short .bar i,.row.long .bar i{background:var(--warn)}.row.missing b{color:var(--bad)}
+.mb{display:none}
+@media(max-width:1100px){.wrap{grid-template-columns:250px 1fr}#panel{display:none}}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}aside{position:fixed;left:0;top:56px;bottom:0;width:250px;transform:translateX(-100%);transition:.2s;z-index:5}body.s aside{transform:none}.mb{display:inline-block}}
+</style></head><body>
+<nav><button class="mb" id="ts">Menú</button><div class="logo"><i>E</i>EvaluaProyectos</div><small>Revisor inteligente de proyectos de investigación</small></nav>
+<div class="wrap"><aside><button class="pri" id="new">+ Nueva evaluación</button><h3>Historial</h3><div id="list"></div></aside>
+<main id="main"><div class="ban"><span><b>1.</b> Sube tu proyecto &nbsp;·&nbsp; <b>2.</b> Evalúalo con la rúbrica &nbsp;·&nbsp; <b>3.</b> Conversa y corrige</span><button class="pri" id="ev">Evaluar con la rúbrica</button></div>
+<div id="docs"></div><div id="msgs"></div><div class="qa" id="qa"></div>
+<div class="box"><input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md" hidden>
+<textarea id="in" rows="1" placeholder="Pregunta algo sobre el proyecto… (Enter envía, Shift+Enter salto)"></textarea><button class="pri" id="go">Enviar</button></div><div id="st"></div></main>
+<div id="panel"></div></div>
+<script>
+const $=s=>document.querySelector(s);let cur=null,busy=false,ctl;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=t=>DOMPurify.sanitize(marked.parse(t));
+const api=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.statusText);return r.json()};
+const kb=b=>b?(b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB')+' · ':'';
+const QA=[['Evaluar con la rúbrica','Evalúa el proyecto completo con la rúbrica: resumen con % de cumplimiento, tabla por apartado, detalle de lo que falla y plan de mejora priorizado.'],
+['¿Qué corrijo primero?','¿Cuáles son las 5 correcciones más importantes que debo hacer primero y cómo las hago?'],
+['Revisar objetivos','Revisa los objetivos: ¿usan verbos en infinitivo, son verificables y coherentes con el problema? Propón mejoras.'],
+['Revisar operacionalización','¿La operacionalización de variables está completa (dimensiones, indicadores, instrumentos, escalas)? ¿Qué falta?'],
+['Revisar referencias','Revisa las referencias: formato APA 7, coherencia con las citas del texto y calidad de las fuentes.']];
+$('#qa').innerHTML=QA.map((q,i)=>`<button data-q="${i}">${q[0]}</button>`).join('');
+const lb={ok:'En rango',found:'Detectado',short:'Corto',long:'Largo',missing:'No detectado'};
+const bub=m=>`<div class="m ${m.role}">${m.role==='user'?esc(m.content).replace(/\n/g,'<br>'):md(m.content)}</div>`;
+const scroll=()=>{const m=$('#msgs');m.scrollTop=m.scrollHeight};
+const dz=t=>`<div class="dz" id="dz">${t||'<b>Arrastra tu proyecto aquí</b> o haz clic para subirlo<br><small>PDF, DOCX, TXT o MD · hasta 25 MB</small>'}</div>`;
+function render(){const d=cur?.docs||[];
+$('#docs').innerHTML=d.length?d.map((f,i)=>`<div class="file"><div class="fi">${esc(f.name.split('.').pop().toUpperCase())}</div><div class="fx"><b>${esc(f.name)}</b><small>${kb(f.size)}${f.words.toLocaleString('es')} palabras</small></div><span class="pill ok">Cargado</span><button data-rm="${i}" title="Quitar archivo">×</button></div>`).join('')+`<small><a href="#" id="more">+ Añadir otro archivo</a></small>`:dz();
+$('#ev').style.display=d.length?'':'none';
+const m=cur?.messages||[];$('#msgs').innerHTML=m.length?m.map(bub).join(''):`<div class="wel"><h1>Evaluación de proyectos</h1><p>${d.length?'Archivo listo. Pulsa <b>Evaluar con la rúbrica</b> o hazme una pregunta.':'Sube tu proyecto para empezar.'}</p></div>`;
+panel();scroll();list()}
+function panel(){const a=cur?.analysis;if(!cur?.docs?.length){$('#panel').innerHTML='<h3>Resultados de la rúbrica</h3><p class="mut">Sube un documento para ver qué apartados se detectan y su extensión.</p>';return}
+const f=a.sections.filter(s=>s.found).length,n=a.sections.length;
+$('#panel').innerHTML=`<h3>Resultados de la rúbrica</h3><div class="score"><b>${f}/${n}</b> apartados detectados<div class="bar"><i style="width:${f/n*100}%"></i></div><small>${a.totalWords.toLocaleString('es')} palabras · ${a.citations} citas en el texto</small></div>`+
+(f?'':'<p class="mut">No se detectaron encabezados claros. El agente igual lee el texto completo: pulsa «Evaluar con la rúbrica».</p>')+
+a.sections.map(s=>`<div class="row ${s.status}"><div><b>${s.name}</b><span class="pill ${s.status}">${lb[s.status]}</span></div>${s.found?`<small>${s.words} palabras${s.max?` · sugerido ${s.min}–${s.max}`:''}</small>`:''}${s.max&&s.found?`<div class="bar"><i style="width:${Math.min(100,s.words/s.max*100)}%"></i></div>`:''}${(s.notes||[]).map(x=>`<small>• ${esc(x)}</small>`).join('<br>')}</div>`).join('')+'<p class="mut">Conteo orientativo; la evaluación final la hace el agente leyendo el texto.</p>'}
+async function list(){const l=await api('/api/chats');$('#list').innerHTML=l.map(c=>`<div class="it ${cur?.id===c.id?'on':''}" data-id="${c.id}"><span>${esc(c.title)}</span><b data-del="${c.id}">×</b></div>`).join('')||'<p class="mut">Aún no hay evaluaciones.</p>'}
+const ensure=async()=>{if(!cur)cur=await api('/api/chats',{method:'POST'})};
+const say=(t,ok)=>{$('#st').innerHTML=`<small class="${ok?'okt':''}">${t}</small>`;if(ok)setTimeout(()=>$('#st').innerHTML='',4000)};
+async function up(files){if(!files.length)return;await ensure();const fd=new FormData();[...files].forEach(f=>fd.append('files',f));
+if($('#dz'))$('#dz').innerHTML='Leyendo archivo…';say('Leyendo archivos…');
+try{cur=await api(`/api/chats/${cur.id}/files`,{method:'POST',body:fd});render();say(`${files.length} archivo(s) cargado(s) correctamente`,1)}catch(e){render();say('Error: '+esc(e.message))}}
+async function send(text){text=text.trim();if(busy||!text)return;await ensure();
+if(!cur.messages.length)$('#msgs').innerHTML='';
+$('#msgs').insertAdjacentHTML('beforeend',bub({role:'user',content:text})+'<div class="m assistant" id="cur">Analizando…</div>');scroll();
+const b=$('#cur');b.removeAttribute('id');busy=true;$('#go').textContent='Detener';$('#in').value='';$('#in').style.height='auto';ctl=new AbortController();
+try{const r=await fetch(`/api/chats/${cur.id}/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text}),signal:ctl.signal});
+if(!r.ok)throw new Error((await r.json()).error);
+const rd=r.body.getReader(),dec=new TextDecoder();let buf='',acc='';
+for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const ps=buf.split('\n\n');buf=ps.pop();
+for(const p of ps){const j=JSON.parse(p.slice(5));if(j.error)throw new Error(j.error);if(j.t){acc+=j.t;b.innerHTML=md(acc);scroll()}}}
+}catch(e){if(e.name!=='AbortError')b.innerHTML='Error: '+esc(e.message)}
+busy=false;$('#go').textContent='Enviar';cur=await api('/api/chats/'+cur.id);list()}
+$('#go').onclick=()=>busy?ctl.abort():send($('#in').value);$('#ev').onclick=()=>send(QA[0][1]);
+$('#in').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('#in').value)}};
+$('#in').oninput=e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px'};
+const pick=()=>$('#file').click();$('#file').onchange=e=>{up(e.target.files);e.target.value=''};
+$('#docs').onclick=async e=>{if(e.target.closest('#dz')||e.target.id==='more'){e.preventDefault();pick()}
+const i=e.target.dataset.rm;if(i!=null){cur=await api(`/api/chats/${cur.id}/files/${i}`,{method:'DELETE'});render()}};
+$('#qa').onclick=e=>{const i=e.target.dataset.q;if(i!=null)send(QA[i][1])};
+$('#new').onclick=()=>{cur=null;render();document.body.classList.remove('s')};
+$('#ts').onclick=()=>document.body.classList.toggle('s');
+$('#list').onclick=async e=>{const d=e.target.dataset.del;if(d){if(confirm('¿Eliminar esta evaluación?')){await api('/api/chats/'+d,{method:'DELETE'});if(cur?.id===d)cur=null;render()}return}
+const it=e.target.closest('.it');if(it){cur=await api('/api/chats/'+it.dataset.id);render();document.body.classList.remove('s')}};
+const mn=$('#main');['dragover','dragleave','drop'].forEach(t=>mn.addEventListener(t,e=>{e.preventDefault();mn.classList.toggle('drag',t==='dragover');if(t==='drop')up(e.dataTransfer.files)}));
+render();
+</script></body></html>
